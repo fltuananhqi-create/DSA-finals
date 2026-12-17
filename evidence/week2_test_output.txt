@@ -1,0 +1,9 @@
+﻿[PASS] Hand-trace div_mod(123456, 78) = (1582, 60)
+[PASS] Hand-trace modpow(13, 21, 53) = 36
+[PASS] Edge case: division by zero throws std::invalid_argument
+[PASS] Edge cases: a < b, b == 1, exp == 0, mod == 1
+[PASS] Negative numbers: add, sub, mul, div_mod
+[PASS] Multi-limb Knuth Algorithm D: (2^128 - 1) / (2^64 + 1) = 2^64 - 1
+[PASS] >64-bit exponent modpow (2^(2^100) mod 1000000007 = 41558481)
+
+All 7 unit test groups PASSED.
