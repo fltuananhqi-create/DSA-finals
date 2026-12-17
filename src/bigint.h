@@ -2,6 +2,7 @@
 #define BIGINT_H
 
 #include <cstdint>
+#include <string>
 #include <utility>
 #include <vector>
 
@@ -15,6 +16,21 @@ struct BigInt {
     std::vector<uint32_t> limbs;
     int sign;
 };
+
+// Removes leading zero limbs and normalizes zero to {limbs={}, sign=0}.
+void trim(BigInt& a);
+
+// Compares |a| and |b|: returns -1 if |a| < |b|, 0 if |a| == |b|, +1 if |a| > |b|.
+int compare_abs(const BigInt& a, const BigInt& b);
+
+// Converts a decimal string (with optional leading '-' or '+') to BigInt.
+BigInt from_string(const std::string& s);
+
+// Converts a BigInt to its decimal string representation.
+std::string to_string(const BigInt& a);
+
+// Converts an unsigned 64-bit integer to BigInt.
+BigInt from_uint64(uint64_t v);
 
 // Returns the sum a + b.
 BigInt add(const BigInt& a, const BigInt& b);
