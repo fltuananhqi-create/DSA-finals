@@ -1,0 +1,11 @@
+﻿=== Week 3: Number Theory & Miller-Rabin Tests ===
+Random Seed: 25110008
+Base Schedule: deterministic {2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37} + 20 random rounds
+
+[PASS] gcd, extended_gcd, modinv
+[PASS] Edge cases, Carmichael numbers (561, 1105, 1729, 2465), and Mersenne primes (13.4417 ms)
+
+=== Optimization Comparison (200x 128-bit odd candidates) ===
+Before (no small-prime sieve): 63.3201 ms
+After  (small-prime sieve <=97): 43.0098 ms
+Speedup: 1.47222x (KEPT)

@@ -1,0 +1,5 @@
+﻿=== modpow Benchmark (seed=25110008, median of 5 runs) ===
+Bits     C++ (ms)     Python (ms)    Ratio (C++/Py)   Growth vs prev
+512      24.927       0.9897         25.19            -
+1024     28.178       4.8705         5.79             1.13x
+2048     62.247       37.3874        1.66             2.21x

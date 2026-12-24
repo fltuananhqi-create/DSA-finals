@@ -1,0 +1,25 @@
+﻿
+=== RSA 256-bit Demo (educational - NOT for production) ===
+PRNG Seed: 25110008
+Miller-Rabin Base Schedule: {2,3,5,7,11,13,17,19,23,29,31,37} + 20 random rounds
+Keygen time: 20.56 ms
+Round-trip messages: 10/10 PASSED (100%)
+Encrypt total: 0.3163 ms (avg 0.03163 ms/msg)
+Decrypt total: 6.7904 ms (avg 0.67904 ms/msg)
+Label: educational - NOT for production
+
+=== RSA 512-bit Demo (educational - NOT for production) ===
+PRNG Seed: 25110009
+Miller-Rabin Base Schedule: {2,3,5,7,11,13,17,19,23,29,31,37} + 20 random rounds
+Keygen time: 65.13 ms
+Round-trip messages: 10/10 PASSED (100%)
+Encrypt total: 0.6766 ms (avg 0.06766 ms/msg)
+Decrypt total: 27.0904 ms (avg 2.70904 ms/msg)
+Label: educational - NOT for production
+
+=== Non-RSA Application: Computing 2^100000 ===
+2^100000 limbs: 3126 (decimal digits: 30103)
+First 20 digits: 99900209301438450794...
+Last  20 digits: ...55304734389883109376
+Exponentiation time: 8.8221 ms
+Decimal conversion time: 51.8588 ms
