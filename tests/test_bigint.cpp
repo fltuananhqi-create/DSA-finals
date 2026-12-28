@@ -81,9 +81,7 @@ static void run_unit_tests() {
 
     // 6. >64-bit exponent modpow (fixes previous C version's uint64_t overflow)
     {
-        // 128-bit exponent: 2^(2^100) mod 1000000007
-        // Using Fermat's Little Theorem: 2^100 mod 1000000006 = 976371285
-        // 2^976371285 mod 1000000007 = 483173688
+        // 128-bit exponent: 2^(2^100) mod 1000000007 = 41558481
         BigInt base = from_string("2");
         BigInt exp128 = from_string("1267650600228229401496703205376"); // 2^100 (> 64 bits)
         BigInt mod = from_string("1000000007");

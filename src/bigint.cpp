@@ -188,15 +188,23 @@ std::pair<BigInt, BigInt> div_mod_knuth(const BigInt& u_in, const BigInt& v_in) 
         }
 
         // D4: Multiply and subtract: u[j..j+n] -= qhat * v[0..n-1].
-        int64_t borrow = 0;
+        uint64_t borrow = 0;
         for (size_t i = 0; i < n; ++i) {
             uint64_t p = qhat * v.limbs[i];
-            int64_t sub = static_cast<int64_t>(u.limbs[j + i]) - borrow - static_cast<int64_t>(p & 0xFFFFFFFFULL);
-            u.limbs[j + i] = static_cast<uint32_t>(sub & 0xFFFFFFFFULL);
-            borrow = static_cast<int64_t>(p >> 32) - (sub >> 32);
+            uint64_t sub_amt = (p & 0xFFFFFFFFULL) + borrow;
+            uint64_t lo = sub_amt & 0xFFFFFFFFULL;
+            uint64_t hi = sub_amt >> 32;
+            uint64_t cur = static_cast<uint64_t>(u.limbs[j + i]);
+            uint64_t extra_borrow = 0;
+            if (cur < lo) {
+                cur += BASE;
+                extra_borrow = 1;
+            }
+            u.limbs[j + i] = static_cast<uint32_t>(cur - lo);
+            borrow = (p >> 32) + hi + extra_borrow;
         }
-        int64_t final_sub = static_cast<int64_t>(u.limbs[j + n]) - borrow;
-        u.limbs[j + n] = static_cast<uint32_t>(final_sub & 0xFFFFFFFFULL);
+        int64_t final_sub = static_cast<int64_t>(u.limbs[j + n]) - static_cast<int64_t>(borrow);
+        u.limbs[j + n] = static_cast<uint32_t>(final_sub & 0xFFFFFFFFLL);
 
         // D5: Test remainder; if negative, qhat was 1 too large.
         q.limbs[j] = static_cast<uint32_t>(qhat);
