@@ -1,0 +1,45 @@
+﻿[PASS] Hand-trace div_mod(123456, 78) = (1582, 60)
+[PASS] Hand-trace modpow(13, 21, 53) = 36
+[PASS] Edge case: division by zero throws std::invalid_argument
+[PASS] Edge cases: a < b, b == 1, exp == 0, mod == 1
+[PASS] Negative numbers: add, sub, mul, div_mod
+[PASS] Multi-limb Knuth Algorithm D: (2^128 - 1) / (2^64 + 1) = 2^64 - 1
+[PASS] >64-bit exponent modpow (2^(2^100) mod 1000000007 = 41558481)
+
+All 7 unit test groups PASSED.
+=== Week 3: Number Theory & Miller-Rabin Tests ===
+Random Seed: 25110008
+Base Schedule: deterministic {2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37} + 20 random rounds
+
+[PASS] gcd, extended_gcd, modinv
+[PASS] Edge cases, Carmichael numbers (561, 1105, 1729, 2465), and Mersenne primes (14.9508 ms)
+
+=== Optimization Comparison (200x 128-bit odd candidates) ===
+Before (no small-prime sieve): 93.6735 ms
+After  (small-prime sieve <=97): 56.4807 ms
+Speedup: 1.6585x (KEPT)
+
+=== RSA 256-bit Demo (educational - NOT for production) ===
+PRNG Seed: 25110008
+Miller-Rabin Base Schedule: {2,3,5,7,11,13,17,19,23,29,31,37} + 20 random rounds
+Keygen time: 20.1963 ms
+Round-trip messages: 10/10 PASSED (100%)
+Encrypt total: 0.2667 ms (avg 0.02667 ms/msg)
+Decrypt total: 5.3453 ms (avg 0.53453 ms/msg)
+Label: educational - NOT for production
+
+=== RSA 512-bit Demo (educational - NOT for production) ===
+PRNG Seed: 25110009
+Miller-Rabin Base Schedule: {2,3,5,7,11,13,17,19,23,29,31,37} + 20 random rounds
+Keygen time: 46.8019 ms
+Round-trip messages: 10/10 PASSED (100%)
+Encrypt total: 0.3676 ms (avg 0.03676 ms/msg)
+Decrypt total: 14.9919 ms (avg 1.49919 ms/msg)
+Label: educational - NOT for production
+
+=== Non-RSA Application: Computing 2^100000 ===
+2^100000 limbs: 3126 (decimal digits: 30103)
+First 20 digits: 99900209301438450794...
+Last  20 digits: ...55304734389883109376
+Exponentiation time: 4.523 ms
+Decimal conversion time: 45.3627 ms
